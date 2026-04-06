@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FiveM Community Shop</title>
+    <style>
+        :root {
+            --primary: #f1c40f;
+            --bg: #0a0a0a;
+            --card-bg: #151515;
+            --text: #ffffff;
+            --accent: #2ecc71;
+        }
+
+        body { background-color: var(--bg); color: var(--text); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; }
+
+        header {
+            background: linear-gradient(rgba(0,0,0,0.7), var(--bg)), url('fc.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        
+        h2 { text-align: center; border-bottom: 2px solid var(--primary); padding-bottom: 10px; margin-top: 40px; text-transform: uppercase; }
+
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 20px; 
+            margin-top: 20px;
+        }
+
+        .card { 
+            background: var(--card-bg); 
+            border-radius: 12px; 
+            overflow: hidden; 
+            border: 1px solid #222; 
+            transition: 0.3s ease-in-out;
+            display: flex;
+            flex-direction: column;
+        }
+        .card:hover { border-color: var(--primary); transform: translateY(-5px); }
+        
+        .card img { width: 100%; height: 180px; object-fit: cover; border-bottom: 1px solid #222; }
+        
+        .card-body { padding: 15px; text-align: center; flex-grow: 1; }
+        .price { color: var(--accent); font-size: 1.3rem; font-weight: bold; margin: 10px 0; }
+
+        button {
+            background: var(--primary);
+            color: black;
+            border: none;
+            padding: 12px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+        }
+        button:hover { background: #d4ac0d; }
+
+        .calc {
+            background: #111;
+            padding: 30px;
+            margin: 50px 0;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px dashed var(--primary);
+        }
+        input { padding: 12px; border-radius: 6px; border: none; width: 120px; text-align: center; font-size: 1.1rem; background: #222; color: white; }
+
+        footer { text-align: center; padding: 40px; color: #444; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+<header></header>
+
+<div class="container">
+    
+    <div class="calc">
+        <h2>Adomány Számoló</h2>
+        <p>1 USD = 350 Ft</p>
+        <input type="number" id="usd" placeholder="USD" oninput="szamol()"> <span style="font-size: 1.5rem;">USD =</span> 
+        <span id="huf" style="color: var(--accent); font-size: 1.8rem; font-weight: bold; margin-left: 10px;">0</span> <span style="font-size: 1.5rem; color: var(--accent);">Ft</span>
+    </div>
+
+    <h2>🚗 Járművek (1 USD / darab)</h2>
+    <div class="grid">
+        <div class="card"><img src="6x6 toyota.png"><div class="card-body"><h3>Toyota Tundra 6x6</h3><div class="price">1 USD (350 Ft)</div><button onclick="buy('Toyota 6x6')">Vásárlás</button></div></div>
+        <div class="card"><img src="gtr.png"><div class="card-body"><h3>Nissan GT-R Nismo</h3><div class="price">1 USD (350 Ft)</div><button onclick="buy('Nissan GTR')">Vásárlás</button></div></div>
+        <div class="card"><img src="tesla.png"><div class="card-body"><h3>Tesla Cybertruck</h3><div class="price">1 USD (350 Ft)</div><button onclick="buy('Tesla')">Vásárlás</button></div></div>
+        <div class="card"><img src="mclaren.png"><div class="card-body"><h3>McLaren 765LT</h3><div class="price">1 USD (350 Ft)</div><button onclick="buy('McLaren')">Vásárlás</button></div></div>
+        <div class="card"><img src="image (5).png"><div class="card-body"><h3>Bugatti Monster</h3><div class="price">1 USD (350 Ft)</div><button onclick="buy('Bugatti')">Vásárlás</button></div></div>
+        <div class="card"><img src="tm.png"><div class="card-body"><h3>Mitsubishi Lancer Offroad</h3><div class="price">1 USD (350 Ft)</div><button onclick="buy('Mitsubishi')">Vásárlás</button></div></div>
+        <div class="card"><img src="wrx.png"><div class="card-body"><h3>Subaru WRX STI</h3><div class="price">1 USD (350 Ft)</div><button onclick="buy('Subaru')">Vásárlás</button></div></div>
+        <div class="card"><img src="mwagon.png"><div class="card-body"><h3>VW Wagon Custom</h3><div class="price">1 USD (350 Ft)</div><button onclick="buy('VW Wagon')">Vásárlás</button></div></div>
+        <div class="card"><img src="vh90.png"><div class="card-body"><h3>Volvo XC90 Sport</h3><div class="price">1 USD (350 Ft)</div><button onclick="buy('Volvo')">Vásárlás</button></div></div>
+    </div>
+
+    <h2>🏠 Ingatlanok & Házak (2 USD / darab)</h2>
+    <div class="grid">
+        <div class="card"><img src="kishaz.png"><div class="card-body"><h3>Modern Kislakás</h3><div class="price">2 USD (700 Ft)</div><button onclick="buy('Kisház')">Vásárlás</button></div></div>
+        <div class="card"><img src="mrpd.png"><div class="card-body"><h3>MRPD Kapitányság</h3><div class="price">2 USD (700 Ft)</div><button onclick="buy('MRPD')">Vásárlás</button></div></div>
+        <div class="card"><img src="varosi pd.png"><div class="card-body"><h3>Városi Rendőrség</h3><div class="price">2 USD (700 Ft)</div><button onclick="buy('Városi PD')">Vásárlás</button></div></div>
+        <div class="card"><img src="heriff.png"><div class="card-body"><h3>Sheriff Hivatal</h3><div class="price">2 USD (700 Ft)</div><button onclick="buy('Sheriff')">Vásárlás</button></div></div>
+        <div class="card"><img src="patrol.png"><div class="card-body"><h3>Highway Patrol Bázis</h3><div class="price">2 USD (700 Ft)</div><button onclick="buy('Patrol Bázis')">Vásárlás</button></div></div>
+    </div>
+
+</div>
+
+<footer>&copy; 2026 FiveM Community. Minden jog fenntartva.</footer>
+
+<script>
+    function szamol() {
+        const usd = document.getElementById('usd').value;
+        document.getElementById('huf').innerText = (usd * 350).toLocaleString();
+    }
+    function buy(nev) {
+        alert("Sikeres választás: " + nev + "\n\nA vásárláshoz és az átvételhez nyiss egy ticketet a Discord szerveren!");
+    }
+</script>
+
+</body>
+</html>
